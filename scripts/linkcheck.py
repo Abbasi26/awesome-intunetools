@@ -12,6 +12,8 @@ reachable in a browser. To avoid failing the build on those, this script:
   * retries anything that looks broken, serially and with backoff,
   * treats "I don't like robots" responses (403/405/429/999) as reachable.
 
+HTTPS uses the platform trust store with hostname verification. Invalid TLS
+certificates are reported, not silently counted as healthy.
 Only URLs that still fail every retry are reported as broken.
 """
 import json
@@ -31,8 +33,6 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
 
 CTX = ssl.create_default_context()
-CTX.check_hostname = False
-CTX.verify_mode = ssl.CERT_NONE
 
 # Codes that mean "the server is there and answering", even if it refuses us.
 REACHABLE = {200, 201, 202, 203, 204, 206, 301, 302, 303, 307, 308,
