@@ -66,6 +66,9 @@ def check(tool):
 
 
 def main():
+    if not TOOLS:
+        print("Cannot check links: the catalog contains no tools.", file=sys.stderr)
+        return 2
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(check, TOOLS))
 
@@ -98,4 +101,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
